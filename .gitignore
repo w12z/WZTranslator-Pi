@@ -1,0 +1,19 @@
+# 忽略基底模型（体积庞大，通过脚本重新下载）
+models/
+# 忽略打包用的压缩文件和测试音频
+*.tar.gz
+*.zip
+*.wav
+
+# 忽略微调保存时的庞大训练状态（推理用不到，且容易超过 GitHub 的 100MB 限制）
+optimizer.pt
+scaler.pt
+scheduler.pt
+rng_state.pth
+trainer_state.json
+training_args.bin
+
+# 忽略 Python 运行缓存和本地虚拟环境
+__pycache__/
+*.pyc
+.venv/
