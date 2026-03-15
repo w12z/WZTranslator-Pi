@@ -1,0 +1,13 @@
+torch>=2.0.0
+torchaudio
+transformers>=4.30.0
+peft>=0.4.0
+datasets>=2.12.0
+librosa
+bitsandbytes
+accelerate
+scipy
+soundfile
+tensorboard
+protobuf
+sentencepiece

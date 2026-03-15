@@ -1,0 +1,38 @@
+# Wenzhou ASR Project Configuration
+
+# Model Paths
+model:
+  base_model: "openai/whisper-small" # or local path like "./whisper"
+  language: "zh"
+  task: "transcribe"
+
+# Training Stages
+stages:
+  stage1:
+    dataset: "dataset_single_char.jsonl"
+    output_dir: "./checkpoints/whisper-dialect-mandarin-stage1"
+    max_steps: 1500
+    learning_rate: 2e-4
+    batch_size: 8
+    grad_accum_steps: 4
+  
+  stage2:
+    dataset: "dataset_v4_mandarin_cleaned.jsonl"
+    output_dir: "./checkpoints/whisper-dialect-mandarin-final"
+    max_steps: 1500
+    learning_rate: 5e-5
+    batch_size: 2
+    grad_accum_steps: 8
+
+# LoRA Configuration
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules: ["q_proj", "v_proj", "k_proj", "out_proj", "fc1", "fc2"]
+
+# Path Settings (System specific)
+paths:
+  base_dir: "./"
+  audio_dir: "./audio"
+  checkpoints_dir: "./checkpoints"
